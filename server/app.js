@@ -6,11 +6,20 @@ const app=express();
 app.use(cors());
 app.use(express.json());
 
+
 app.get("/",(req,res)=>{
     res.json({
         success:true,
         message:"HireFlow API working",
     });
 });
+
+app.get("/api/health",(req,res)=>{
+    res.json({
+        "success":true,
+        "status":"OK",
+        time:new Date().toISOString()
+    })
+})
 
 module.exports=app;
